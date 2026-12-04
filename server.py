@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional
@@ -68,8 +68,3 @@ def get_site_data():
 def update_site_data(data: SiteData):
     save_data(data.dict())
     return {"message": "Data saved successfully"}
-
-@app.delete("/site-data")
-def reset_data():
-    save_data(DEFAULT_DATA.copy())
-    return {"message": "Data reset"}
